@@ -8,18 +8,20 @@ type Props = { chat: ChatController };
 export function Chat({ chat }: Props) {
   return (
     <div className="chat">
-      <ServiceToggleBar
-        enabled={chat.enabled}
-        onToggle={chat.toggleService}
-        onNewChat={chat.newChat}
-        hasTurns={chat.turns.length > 0}
-      />
       <MessageThread turns={chat.turns} />
-      <Composer
-        onSend={chat.send}
-        enabledCount={chat.enabledCount}
-        busy={chat.busy}
-      />
+      <div className="composer-area">
+        <Composer
+          onSend={chat.send}
+          enabledCount={chat.enabledCount}
+          busy={chat.busy}
+        />
+        <ServiceToggleBar
+          enabled={chat.enabled}
+          onToggle={chat.toggleService}
+          onNewChat={chat.newChat}
+          hasTurns={chat.turns.length > 0}
+        />
+      </div>
     </div>
   );
 }

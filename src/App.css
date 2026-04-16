@@ -565,17 +565,25 @@ button {
   background: #0f0f0f;
 }
 
-/* Service toggle bar (top) */
+/* Composer area (input + toggle chips at bottom) */
+
+.composer-area {
+  flex-shrink: 0;
+  max-width: 768px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px 16px;
+  background: #0f0f0f;
+}
+
+/* Service toggle bar (below input) */
 
 .service-toggle-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 20px;
-  border-bottom: 1px solid #2a2a2a;
-  background: #141414;
-  flex-shrink: 0;
+  gap: 8px;
+  padding: 8px 0 0;
 }
 
 .service-toggle-chips {
@@ -587,66 +595,68 @@ button {
 .new-chat-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid #2a2a2a;
-  background: #1a1a1a;
-  color: #9a9a9a;
-  font-size: 13px;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #505050;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   flex-shrink: 0;
-  transition:
-    background 0.1s ease,
-    border-color 0.1s ease,
-    color 0.1s ease;
+  transition: color 0.1s ease;
 }
 
 .new-chat-btn:hover {
-  background: #242424;
-  border-color: #3a3a3a;
-  color: #e6e6e6;
+  color: #b0b0b0;
 }
 
 .new-chat-btn:active {
-  background: #2a2a2a;
+  color: #d0d0d0;
 }
 
 .toggle-chip {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: #1a1a1a;
-  color: #9a9a9a;
-  font-size: 13px;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #505050;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.1s ease, border-color 0.1s ease, opacity 0.1s ease;
+  transition: color 0.1s ease;
 }
 
 .toggle-chip img {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   object-fit: contain;
 }
 
 .toggle-chip.toggle-chip-on {
-  background: #2a2e3a;
-  border-color: #3f6bd8;
-  color: #e6e6e6;
+  color: #909090;
+}
+
+.toggle-chip.toggle-chip-on::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4a8af5;
+  flex-shrink: 0;
 }
 
 .toggle-chip.toggle-chip-off {
-  opacity: 0.55;
+  opacity: 0.4;
 }
 
 .toggle-chip:hover {
-  background: #242424;
-  color: #e6e6e6;
+  color: #b0b0b0;
 }
 
 /* Thread + turn */
@@ -658,6 +668,9 @@ button {
   display: flex;
   flex-direction: column;
   gap: 28px;
+  max-width: 768px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .chat-thread-empty {
@@ -785,67 +798,68 @@ button {
 
 .composer {
   flex-shrink: 0;
-  border-top: 1px solid #2a2a2a;
-  padding: 16px 20px 20px;
-  background: #141414;
+}
+
+.composer-pill {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: flex-end;
+  gap: 8px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 22px;
+  padding: 6px 6px 6px 16px;
+  transition: border-color 0.15s ease;
+}
+
+.composer-pill:focus-within {
+  border-color: #3a3a3a;
 }
 
 .composer-textarea {
-  width: 100%;
-  padding: 12px 14px;
-  background: #0f0f0f;
-  border: 1px solid #2a2a2a;
-  border-radius: 10px;
+  flex: 1;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
   color: #e6e6e6;
   font-family: inherit;
   font-size: 14px;
   line-height: 1.5;
-  resize: vertical;
-  min-height: 70px;
+  resize: none;
   outline: none;
-  transition: border-color 0.1s ease;
-}
-
-.composer-textarea:focus {
-  border-color: #3f6bd8;
+  max-height: 150px;
+  overflow-y: auto;
 }
 
 .composer-textarea::placeholder {
   color: #5a5a5a;
 }
 
-.composer-footer {
+.composer-send {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.composer-hint {
-  font-size: 12px;
-  color: #6a6a6a;
-}
-
-.composer-send {
-  padding: 8px 18px;
-  background: #3f6bd8;
-  color: #ffffff;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0;
+  background: #e6e6e6;
+  color: #0f0f0f;
   border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: 50%;
   cursor: pointer;
   transition: background 0.1s ease, opacity 0.1s ease;
 }
 
 .composer-send:hover:not(:disabled) {
-  background: #4c77e2;
+  background: #ffffff;
 }
 
 .composer-send:disabled {
-  opacity: 0.5;
+  opacity: 0.3;
   cursor: not-allowed;
+}
+
+.composer-send-dots {
+  font-size: 16px;
+  letter-spacing: 1px;
 }
