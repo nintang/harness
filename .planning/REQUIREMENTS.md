@@ -2,59 +2,53 @@
 
 **Project:** Harness
 **Created:** 2026-04-17
+**Updated:** 2026-04-17
 
-## v1 Requirements (Phase 1: Persistence & Polish)
+## Phase 1: Core Orchestration
 
-### Chat Persistence
-- [ ] **PERSIST-01**: User can close and reopen app with conversation history intact
-- [ ] **PERSIST-02**: Chat history persists in localStorage
-- [ ] **PERSIST-03**: App loads previous conversation on startup
+- [ ] **ORCH-01**: Rust stores active conversations and message metadata in memory with DashMap.
+- [ ] **ORCH-02**: Shared message schema includes speaker, content, targets, references, and timestamp.
+- [ ] **ORCH-03**: Sequential turn engine routes user prompts through GPT and Claude in order.
+- [ ] **ORCH-04**: React submits structured payloads through Tauri IPC and renders the threaded conversation.
 
-### Response Features
-- [ ] **COPY-01**: User can click to copy individual AI responses to clipboard
-- [ ] **COPY-02**: Response bubble shows visual feedback on successful copy
+## Phase 2: Multi-Model Routing
 
-### Error Recovery
-- [ ] **RETRY-01**: User can retry failed service webview without full app restart
-- [ ] **RETRY-02**: Failed service shows retry option in sidebar
+- [ ] **ROUTE-01**: Gemini participates in the same adapter and turn engine path as the other models.
+- [ ] **ROUTE-02**: @gpt, @claude, @gemini, and @all resolve to structured model targets.
+- [ ] **ROUTE-03**: Rust streams model chunks to React as they arrive.
 
-## v2 Requirements (Phase 2: Resilience)
+## Phase 3: Conversational Intelligence
 
-### Rate Limiting
-- [ ] **RATE-01**: Composer is disabled while prompt is sending
-- [ ] **RATE-02**: Queue prompts in rapid succession
-
-### Offline Mode
-- [ ] **OFFLINE-01**: App works when only subset of services available
-- [ ] **OFFLINE-02**: User can manually enable/disable services
-
-### DOM Resilience
-- [ ] **DOM-01**: Auth detection has fallback timeout
-- [ ] **DOM-02**: Manual auth refresh option available
+- [ ] **LOOP-01**: Turn engine can continue model-to-model conversation until a stop condition is reached.
+- [ ] **LOOP-02**: Context builder keeps a sliding window and summarizes older messages.
+- [ ] **LOOP-03**: Role specialization templates make models behave as Builder, Critic, and Optimizer.
+- [ ] **LOOP-04**: Structured memory tracks facts, decisions, and open questions for later turns.
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
-| OAuth integration | DOM-based auth is simpler and more maintainable |
-| Local AI models | Cloud services only, no local LLM needed |
+| OAuth integration | DOM-based auth detection is simpler and more maintainable |
+| Local AI models | Cloud services only for now |
 | Mobile support | Desktop-only for this product |
 | Multiple windows | Single window is sufficient for MVP |
 
 ## Traceability
 
-| Requirement | Phase | Feature File Reference |
-|-------------|-------|---------------------|
-| PERSIST-01 | 2 | |
-| PERSIST-02 | 2 | |
-| PERSIST-03 | 2 | |
-| COPY-01 | 2 | |
-| COPY-02 | 2 | |
-| RETRY-01 | 2 | |
-| RETRY-02 | 2 | |
-| RATE-01 | 3 | |
-| RATE-02 | 3 | |
-| OFFLINE-01 | 3 | |
-| OFFLINE-02 | 3 | |
-| DOM-01 | 3 | |
-| DOM-02 | 3 | |
+| Requirement | Phase |
+|-------------|-------|
+| ORCH-01 | 1 |
+| ORCH-02 | 1 |
+| ORCH-03 | 1 |
+| ORCH-04 | 1 |
+| ROUTE-01 | 2 |
+| ROUTE-02 | 2 |
+| ROUTE-03 | 2 |
+| LOOP-01 | 3 |
+| LOOP-02 | 3 |
+| LOOP-03 | 3 |
+| LOOP-04 | 3 |
+
+---
+
+*Requirements updated: 2026-04-17*
