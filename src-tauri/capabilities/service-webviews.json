@@ -14,6 +14,7 @@
   "permissions": [
     "core:event:allow-emit",
     "core:event:allow-listen",
-    "core:event:allow-unlisten"
+    "core:event:allow-unlisten",
+    "core:webview:allow-set-webview-zoom"
   ]
 }

@@ -102,6 +102,7 @@ async fn init_services(
             .map_err(|e| format!("invalid url {}: {e}", service.url))?;
 
         let builder = WebviewBuilder::new(service.id.as_str(), WebviewUrl::External(url))
+            .zoom_hotkeys_enabled(true)
             .initialization_script(INIT_SCRIPT);
 
         window

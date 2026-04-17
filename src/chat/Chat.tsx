@@ -8,7 +8,7 @@ type Props = { chat: ChatController };
 export function Chat({ chat }: Props) {
   return (
     <div className="chat">
-      <MessageThread turns={chat.turns} />
+      <MessageThread turns={chat.turns} layout={chat.layout} />
       <div className="composer-area">
         <Composer
           onSend={chat.send}
@@ -20,6 +20,8 @@ export function Chat({ chat }: Props) {
           onToggle={chat.toggleService}
           onNewChat={chat.newChat}
           hasTurns={chat.turns.length > 0}
+          layout={chat.layout}
+          onToggleLayout={chat.toggleLayout}
         />
       </div>
     </div>

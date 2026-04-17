@@ -1,3 +1,5 @@
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { SERVICES } from "../services";
 import type { ResponseState, ServiceId } from "./types";
 
@@ -28,7 +30,11 @@ export function ResponseBubble({ serviceId, response }: Props) {
         {response.status === "pending" ? (
           <span className="response-bubble-dots">•••</span>
         ) : (
-          response.text
+          <div className="markdown">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {response.text}
+            </ReactMarkdown>
+          </div>
         )}
         {response.status === "streaming" && (
           <span className="response-bubble-cursor" aria-hidden>

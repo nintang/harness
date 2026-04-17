@@ -17,13 +17,34 @@ import type {
  * transiently), `<Chat />` was unmounting and wiping the conversation.
  * Hoisting state up here fixes that: Chat is a dumb view, this is the truth.
  */
+type Layout = "stack" | "side";
+const LAYOUT_KEY = "harness:chat-layout";
+
+function readLayout(): Layout {
+  try {
+    const v = localStorage.getItem(LAYOUT_KEY);
+    return v === "side" ? "side" : "stack";
+  } catch {
+    return "stack";
+  }
+}
+
 export function useChat() {
   const [state, setState] = useState<ChatState>({
     turns: [],
     enabled: { chatgpt: true, claude: true, gemini: true },
   });
+  const [layout, setLayout] = useState<Layout>(readLayout);
   const busyRef = useRef(false);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LAYOUT_KEY, layout);
+    } catch {
+      // ignore (private mode, etc.)
+    }
+  }, [layout]);
 
   // Single lifetime-of-app subscription to streaming response events.
   useEffect(() => {
@@ -146,13 +167,19 @@ export function useChat() {
     (s) => state.enabled[s.id as ServiceId],
   ).length;
 
+  const toggleLayout = useCallback(() => {
+    setLayout((prev) => (prev === "stack" ? "side" : "stack"));
+  }, []);
+
   return {
     turns: state.turns,
     enabled: state.enabled,
     enabledCount,
     busy,
+    layout,
     send,
     toggleService,
+    toggleLayout,
     newChat,
   };
 }
