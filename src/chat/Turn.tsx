@@ -1,13 +1,25 @@
+import type { CSSProperties } from "react";
 import { SERVICES } from "../services";
 import type { ServiceId, Turn as TurnType } from "./types";
 import { UserBubble } from "./UserBubble";
 import { ResponseBubble } from "./ResponseBubble";
 
-type Props = { turn: TurnType };
+type Layout = "stack" | "side";
+type Props = { turn: TurnType; layout: Layout };
 
-export function Turn({ turn }: Props) {
+export function Turn({ turn, layout }: Props) {
+  const responseCount = SERVICES.reduce(
+    (n, s) => (turn.responses[s.id as ServiceId] ? n + 1 : n),
+    0,
+  );
+  const side = layout === "side";
+  const className = `chat-turn${side ? " chat-turn--side" : ""}`;
+  const style = side
+    ? ({ "--response-cols": Math.max(responseCount, 1) } as CSSProperties)
+    : undefined;
+
   return (
-    <div className="chat-turn">
+    <div className={className} style={style}>
       <UserBubble prompt={turn.prompt} />
       {SERVICES.map((s) => {
         const id = s.id as ServiceId;

@@ -1,11 +1,15 @@
 import { SERVICES } from "../services";
 import type { ServiceId } from "./types";
 
+type Layout = "stack" | "side";
+
 type Props = {
   enabled: Record<ServiceId, boolean>;
   onToggle: (id: ServiceId) => void;
   onNewChat: () => void;
   hasTurns: boolean;
+  layout: Layout;
+  onToggleLayout: () => void;
 };
 
 export function ServiceToggleBar({
@@ -13,7 +17,10 @@ export function ServiceToggleBar({
   onToggle,
   onNewChat,
   hasTurns,
+  layout,
+  onToggleLayout,
 }: Props) {
+  const side = layout === "side";
   return (
     <div className="service-toggle-bar">
       <div className="service-toggle-chips">
@@ -34,6 +41,50 @@ export function ServiceToggleBar({
             </button>
           );
         })}
+        <button
+          type="button"
+          className="layout-toggle-btn"
+          onClick={onToggleLayout}
+          aria-pressed={side}
+          title={
+            side
+              ? "Switch to stacked layout"
+              : "Switch to side-by-side layout to compare responses"
+          }
+          aria-label="Toggle response layout"
+        >
+          {side ? (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              width="14"
+              height="14"
+              aria-hidden="true"
+            >
+              <rect x="4" y="5" width="5" height="14" rx="1" />
+              <rect x="15" y="5" width="5" height="14" rx="1" />
+            </svg>
+          ) : (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              width="14"
+              height="14"
+              aria-hidden="true"
+            >
+              <rect x="4" y="6" width="16" height="4" rx="1" />
+              <rect x="4" y="14" width="16" height="4" rx="1" />
+            </svg>
+          )}
+        </button>
       </div>
       <button
         type="button"
